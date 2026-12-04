@@ -4,7 +4,7 @@
 - Owner: project lead Xiang
 - Branch: `chore/phase-0-bootstrap`
 - Status: awaiting peer review
-- Commit and PR: see the enclosing Git history and [repository pull requests](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pulls).
+- Bootstrap commit: `e006e13`; review: [draft PR #1](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/1).
 
 ## Scope
 

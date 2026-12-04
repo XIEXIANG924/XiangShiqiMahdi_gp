@@ -8,4 +8,4 @@ P0 proposes the implementation contracts. The three member branches below are re
 | Shiqi | P1 road candidates and baseline | `feature/shiqi-road-candidates` | Not started | None |
 | Mahdi | P1 HMM and metrics | `feature/mahdi-hmm-evaluation` | Not started | None |
 
-P0 evidence is in [the bootstrap handoff](xiang/2026-12-04_P0_bootstrap.md). Verify the review record on GitHub before changing a status to complete.
+P0 bootstrap commit `e006e13` on `chore/phase-0-bootstrap` is published as [draft PR #1](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/1) and awaits peer review. See [the bootstrap handoff](xiang/2026-12-04_P0_bootstrap.md) for validation and open decisions.
