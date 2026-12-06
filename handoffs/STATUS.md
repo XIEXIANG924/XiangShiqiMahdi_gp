@@ -1,10 +1,10 @@
 # Team handoff status
 
-P0 proposes the implementation contracts. The three member branches below are reserved names. Members should create their own branches after the shared bootstrap review.
+P0 proposes the implementation contracts. Xiang started on the P0 branch pending review. The other member branch names remain proposals.
 
 | Member | Phase / feature | Branch | Progress | Commit / PR |
 |---|---|---|---|---|
-| Xiang | P1 ingestion and cleaning | `feature/xiang-data-cleaning` | Not started | None |
+| Xiang | P1 ingestion and cleaning | `feature/xiang-data-cleaning` | Implemented and tested; review pending | [P1 experiment and handoff](xiang/2026-12-06_P1_gps-cleaning.md) |
 | Shiqi | P1 road candidates and baseline | `feature/shiqi-road-candidates` | Not started | None |
 | Mahdi | P1 HMM and metrics | `feature/mahdi-hmm-evaluation` | Not started | None |
 

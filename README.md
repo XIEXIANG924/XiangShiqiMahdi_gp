@@ -1,8 +1,8 @@
 # GPSRefine
 
-GPSRefine is a coursework project for Politecnico di Milano's 061938 Geospatial Processing course. It will compare a nearest-road baseline and an HMM map matcher on cleaned vehicle GPS trajectories. The current Phase 0 package provides the proposed interfaces, data audit, test scaffold and handoff workflow.
+GPSRefine is a coursework project for Politecnico di Milano's 061938 Geospatial Processing course. It will compare a nearest-road baseline and an HMM map matcher on cleaned vehicle GPS trajectories. The Xiang Phase 1 branch implements input parsing, trajectory segmentation and auditable GPS cleaning. The matcher interfaces remain proposals for peer review.
 
-## Run the Phase 0 checks
+## Install and test
 
 Use Python 3.12. From the repository root:
 
@@ -13,9 +13,9 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-The tests exercise package installation and a synthetic input fixture. The three processing modules and demonstration notebook are scheduled for later phases.
+The tests exercise package installation, synthetic input and the ingestion and cleaning policies. The road and matching modules and demonstration notebook are scheduled for later phases.
 
-For local Rome Taxi experiments, set `GPSREFINE_DATA_DIR` to an external directory containing `taxi_february.txt`. Data setup, citation and usage terms are in [Data sources](docs/DATA_SOURCES.md).
+For local Rome Taxi experiments, set `GPSREFINE_DATA_DIR` to an external directory containing `taxi_february.txt`. Data setup, citation and usage terms are in [Data sources](docs/DATA_SOURCES.md). Run the [bounded local experiment](handoffs/xiang/2026-12-06_P1_gps-cleaning.md) for an aggregate-only example.
 
 ## Team and interfaces
 
