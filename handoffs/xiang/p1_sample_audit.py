@@ -1,4 +1,4 @@
-"""Reproduce the Phase 1 aggregate experiment on a bounded local prefix."""
+"""Reproduce the Phase 1 aggregate experiment on a bounded local line window."""
 
 import argparse
 import json
@@ -20,6 +20,7 @@ def audit_counts(audit):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-rows", type=int, default=20_000)
+    parser.add_argument("--start-line", type=int, default=1, help="first physical line (one-based)")
     parser.add_argument("--max-gap-s", type=float, default=120.0)
     parser.add_argument("--max-speed-m-s", type=float, default=55.0)
     parser.add_argument("--speed-action", choices=("flag", "drop"), default="flag")
@@ -30,7 +31,9 @@ def main():
 
     config = CleaningConfig(args.max_gap_s, args.max_speed_m_s, args.speed_action)
     started = perf_counter()
-    ingested = read_rome_taxi(Path(data_dir) / "taxi_february.txt", max_rows=args.max_rows)
+    ingested = read_rome_taxi(
+        Path(data_dir) / "taxi_february.txt", max_rows=args.max_rows, start_line=args.start_line,
+    )
     parsed_seconds = perf_counter() - started
     cleaned = segment_and_clean(ingested.points, config)
     cleanup_seconds = perf_counter() - started - parsed_seconds
@@ -39,6 +42,7 @@ def main():
     assert len(ingested.points) == len(cleaned.points) + cleaned.audit["action"].eq("drop").sum()
     assert len(cleaned.points) - cleaned.points["segment_id"].nunique() == cleaned.points["speed_m_s"].count()
     print(json.dumps({
+        "start_line": args.start_line,
         "max_rows": args.max_rows,
         "max_gap_s": config.max_gap_s,
         "max_speed_m_s": config.max_speed_m_s,

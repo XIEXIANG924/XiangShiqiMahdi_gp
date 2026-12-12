@@ -15,7 +15,7 @@ python -m pytest -q
 
 The tests exercise package installation, synthetic input and the ingestion and cleaning policies. The road and matching modules and demonstration notebook are scheduled for later phases.
 
-For local Rome Taxi experiments, set `GPSREFINE_DATA_DIR` to an external directory containing `taxi_february.txt`. Data setup, citation and usage terms are in [Data sources](docs/DATA_SOURCES.md). Run the [bounded local experiment](handoffs/xiang/2026-12-06_P1_gps-cleaning.md) for an aggregate-only example.
+For local Rome Taxi experiments, set `GPSREFINE_DATA_DIR` to an external directory containing `taxi_february.txt`. Data setup, citation and usage terms are in [Data sources](docs/DATA_SOURCES.md). Run the [bounded local experiment](handoffs/xiang/2026-12-06_P1_gps-cleaning.md) for an aggregate-only example. The [offline integration fixture and sensitivity checks](handoffs/xiang/2026-12-12_P2_ingestion-integration-prep.md) document inputs for downstream modules.
 
 ## Team and interfaces
 

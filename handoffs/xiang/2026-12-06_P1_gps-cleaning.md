@@ -4,7 +4,7 @@
 - Owner: Xiang Xie (`XIEXIANG924`)
 - Branch: `feature/xiang-data-cleaning`
 - Implementation and local validation complete. Peer review pending.
-- Base: Phase 0 branch at `ad6a4d9`, pending [PR #1](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/1).
+- Original base: Phase 0 branch at `ad6a4d9`. [PR #2](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/2) merged P1 into that branch on 2026-12-06. See the [integration handoff](2026-12-12_P2_ingestion-integration-prep.md) for the follow-up toward `main`.
 
 ## Scope
 

@@ -5,6 +5,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from itertools import islice
 from pathlib import Path
 
 import pandas as pd
@@ -113,15 +114,18 @@ def iter_rome_taxi(
     *,
     chunk_size: int = 4096,
     max_rows: int | None = None,
+    start_line: int = 1,
     bounds: Bounds | None = ROME_BOUNDS,
     source_id: str | None = None,
 ) -> Iterator[IngestionResult]:
     """Yield typed chunks of physical lines. Vehicles can cross chunk boundaries.
 
     Set bounds=None to use global coordinate ranges only. max_rows caps physical
-    lines, including rejected ones. Point IDs use the one-based source line.
+    lines from start_line, including rejected ones. start_line and point IDs
+    use the original one-based source line.
     """
     _validate_size(chunk_size, name="chunk_size", minimum=1)
+    _validate_size(start_line, name="start_line", minimum=1)
     if max_rows is not None:
         _validate_size(max_rows, name="max_rows", minimum=0)
     path = Path(path)
@@ -131,20 +135,16 @@ def iter_rome_taxi(
 
     points = []
     audit = []
-    lines = 0
     with path.open("rb") as source:
-        while max_rows is None or lines < max_rows:
-            raw = source.readline()
-            if not raw:
-                break
-            lines += 1
-            point_id = f"{label}:{lines}"
-            parsed = _parse_row(raw, lines, bounds)
+        window = islice(source, start_line - 1, None)
+        for line, raw in enumerate(islice(window, max_rows), start=start_line):
+            point_id = f"{label}:{line}"
+            parsed = _parse_row(raw, line, bounds)
             if isinstance(parsed, str):
-                audit.append((point_id, lines, "reject", parsed, "rome_taxi_input"))
+                audit.append((point_id, line, "reject", parsed, "rome_taxi_input"))
             else:
-                points.append((point_id, *parsed, lines))
-            if lines % chunk_size == 0:
+                points.append((point_id, *parsed, line))
+            if len(points) + len(audit) == chunk_size:
                 yield IngestionResult(_frame(points, POINT_TYPES), _frame(audit, AUDIT_TYPES), chunk_size)
                 points.clear()
                 audit.clear()
@@ -157,14 +157,16 @@ def read_rome_taxi(
     path: str | Path,
     *,
     max_rows: int,
+    start_line: int = 1,
     chunk_size: int = 4096,
     bounds: Bounds | None = ROME_BOUNDS,
     source_id: str | None = None,
 ) -> IngestionResult:
-    """Materialize a bounded prefix and sort all accepted observations together."""
+    """Materialize a bounded line window and sort its accepted observations together."""
     _validate_size(max_rows, name="max_rows", minimum=0)
     batches = list(iter_rome_taxi(
-        path, chunk_size=chunk_size, max_rows=max_rows, bounds=bounds, source_id=source_id,
+        path, chunk_size=chunk_size, max_rows=max_rows, start_line=start_line,
+        bounds=bounds, source_id=source_id,
     ))
     if not batches:
         return IngestionResult(_frame([], POINT_TYPES), _frame([], AUDIT_TYPES), 0)

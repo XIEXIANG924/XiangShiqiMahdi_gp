@@ -15,7 +15,7 @@ Status: PROPOSED for team review. The Xiang Phase 1 branch implements the ingest
 | `source_line` | Positive integer for traceability. Avoid publishing records linked to real source lines. |
 | `segment_id` | String assigned after segmentation. Unique in the input run. |
 
-Normalize to a pandas DataFrame, stable-sort by vehicle, UTC time and source line. The bounded reader returns an IngestionResult with accepted points, a rejection audit and the number of source lines consumed. The iterator emits source-ordered chunks for larger input. Do not segment chunks independently when a vehicle may cross a chunk boundary. A segment is a point DataFrame sharing one segment ID, ordered by time. Preserve duplicates in the audit log, resolve them using a documented deterministic rule, and avoid dividing by zero on equal timestamps. A cleaning result contains a retained point table and a separate audit table keyed by point ID with action, reason and configured rule. Keep split boundaries so matchers never bridge a long gap as though it were a single observation step.
+Normalize to a pandas DataFrame, stable-sort by vehicle, UTC time and source line. The bounded reader returns an IngestionResult with accepted points, a rejection audit and the number of physical lines read in the requested window. The optional one-based start_line preserves original point IDs and source line numbers. The iterator emits source-ordered chunks for larger input. Do not segment chunks independently when a vehicle may cross a chunk boundary. A segment is a point DataFrame sharing one segment ID, ordered by time. Preserve duplicates in the audit log, resolve them using a documented deterministic rule, and avoid dividing by zero on equal timestamps. A cleaning result contains a retained point table and a separate audit table keyed by point ID with action, reason and configured rule. Keep split boundaries so matchers never bridge a long gap as though it were a single observation step.
 
 Input geometry and exported map geometry use EPSG:4326. Candidate and route computation use a declared common projected CRS. EPSG:32633 is a proposed WGS84 UTM Zone 33N choice for Rome. Confirm graph CRS and projected length units. With pyproj, explicitly pass longitude then latitude using `always_xy=True`. A CRS mismatch is an input error.
 
@@ -33,7 +33,7 @@ Proposed metrics: matched points over eligible input points, connected consecuti
 
 ```python
 # Interface outline. Candidate and HMM functions are still proposals.
-def read_rome_taxi(path: Path, *, max_rows: int) -> IngestionResult: ...
+def read_rome_taxi(path: Path, *, max_rows: int, start_line: int = 1) -> IngestionResult: ...
 def segment_and_clean(points: pd.DataFrame, config: CleaningConfig) -> CleaningResult: ...
 def build_candidates(points: pd.DataFrame, graph: nx.MultiDiGraph, config: CandidateConfig) -> CandidateResult: ...
 def match_hmm(segment: pd.DataFrame, candidates: CandidateResult, graph: nx.MultiDiGraph) -> MatchResult: ...
