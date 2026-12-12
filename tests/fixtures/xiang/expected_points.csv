@@ -1,0 +1,8 @@
+point_id,vehicle_id,timestamp,longitude,latitude,source_line,segment_id,is_flagged
+fixture:3,A,2014-02-01T00:00:00Z,12.5000,41.9000,3,seg:fixture:3,False
+fixture:1,A,2014-02-01T00:00:10Z,12.5001,41.9000,1,seg:fixture:3,False
+fixture:6,A,2014-02-01T00:02:21Z,12.5001,41.9001,6,seg:fixture:6,False
+fixture:7,A,2014-02-01T00:02:26Z,12.5500,41.9001,7,seg:fixture:7,True
+fixture:8,A,2014-02-01T00:02:31Z,12.5500,41.9001,8,seg:fixture:7,False
+fixture:2,B,2014-02-01T00:00:00Z,12.5200,41.9200,2,seg:fixture:2,False
+fixture:4,B,2014-02-01T00:00:06Z,12.5200,41.9200,4,seg:fixture:2,False

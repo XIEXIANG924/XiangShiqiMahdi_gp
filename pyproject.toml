@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Coursework scaffold for GPS trajectory cleaning and map matching"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["pandas>=2.2,<3", "pyproj>=3.6,<4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
