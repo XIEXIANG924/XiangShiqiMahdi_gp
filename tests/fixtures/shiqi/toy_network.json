@@ -1,0 +1,11 @@
+{
+  "description": "Invented network. Coordinates are metres east and north of origin, in EPSG:32633. Edges are [u, v, key, optional intermediate vertices].",
+  "origin": [292600.0, 4641700.0],
+  "nodes": {"1": [0, 0], "2": [100, 0], "3": [200, 0], "4": [100, 100], "5": [0, 20], "6": [200, 20]},
+  "edges": [
+    [1, 2, 0], [2, 1, 0],
+    [2, 3, 0],
+    [2, 4, 0, [[150, 50]]],
+    [5, 6, 0]
+  ]
+}
