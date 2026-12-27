@@ -1,6 +1,6 @@
 # GPSRefine
 
-GPSRefine is a coursework project for Politecnico di Milano's 061938 Geospatial Processing course. It will compare a nearest-road baseline and an HMM map matcher on cleaned vehicle GPS trajectories. The Xiang Phase 1 branch implements input parsing, trajectory segmentation and auditable GPS cleaning. The matcher interfaces remain proposals for peer review.
+GPSRefine is a coursework project for Politecnico di Milano's 061938 Geospatial Processing course. It will compare a nearest-road baseline and an HMM map matcher on cleaned vehicle GPS trajectories. Input parsing, trajectory segmentation, GPS cleaning, road candidates and the nearest-road baseline are implemented. The HMM matcher is not implemented yet, and the interfaces are still open to peer review.
 
 ## Install and test
 
@@ -13,9 +13,34 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-The tests exercise package installation, synthetic input and the ingestion and cleaning policies. The road and matching modules and demonstration notebook are scheduled for later phases.
+The tests cover package installation, synthetic input, ingestion, cleaning, road candidates and the nearest-road baseline. They run offline. The HMM matcher, metrics and demonstration notebook are scheduled for later phases.
 
 For local Rome Taxi experiments, set `GPSREFINE_DATA_DIR` to an external directory containing `taxi_february.txt`. Data setup, citation and usage terms are in [Data sources](docs/DATA_SOURCES.md). Run the [bounded local experiment](handoffs/xiang/2026-12-06_P1_gps-cleaning.md) for an aggregate-only example. The [offline integration fixture and sensitivity checks](handoffs/xiang/2026-12-12_P2_ingestion-integration-prep.md) document inputs for downstream modules.
+
+## Match points to the nearest road
+
+Downloading or loading OSM roads needs the optional dependency: `python -m pip install -e ".[osm]"`.
+
+```python
+from gpsrefine.baseline import nearest_road
+from gpsrefine.candidates import build_candidates
+from gpsrefine.cleaning import segment_and_clean
+from gpsrefine.io import Bounds, read_rome_taxi
+from gpsrefine.roads import download_network, load_network
+
+# Download once, and keep the file outside Git.
+area = Bounds(south=41.895, west=12.490, north=41.905, east=12.510)
+download_network(area, "../rome.graphml", "2026-12-01T00:00:00Z")
+
+network = load_network("../rome.graphml")
+trace = read_rome_taxi("tests/fixtures/xiang/rome_taxi_example.txt", max_rows=9)
+points = segment_and_clean(trace.points).points
+candidates = build_candidates(points, network)
+result = nearest_road(points, candidates)
+print(result.points[["point_id", "edge_id", "distance_m", "status", "reason"]])
+```
+
+Points without a road within 50 m are kept as `unmatched`, with a reason. Road data © OpenStreetMap contributors, ODbL. See the [road candidates handoff](handoffs/shiqi/2026-12-27_P1_road-candidates.md) for details and limits.
 
 ## Team and interfaces
 
