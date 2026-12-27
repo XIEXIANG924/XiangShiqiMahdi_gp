@@ -7,7 +7,7 @@
 
 ## Objective and scope
 
-Prepare the road network, find candidate roads for each GPS point, and match each point to its nearest road. HMM, route distances and metrics are outside this module. The code was written with AI assistance (Claude).
+Prepare the road network, find candidate roads for each GPS point, and match each point to its nearest road. HMM, route distances and metrics are outside this module.
 
 ## Code and interface changes
 
