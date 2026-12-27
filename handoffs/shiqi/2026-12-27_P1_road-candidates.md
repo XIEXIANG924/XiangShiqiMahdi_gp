@@ -63,8 +63,8 @@ network = load_network("../rome.graphml")
 
 Run on macOS with Python 3.12.16 in a new virtual environment without osmnx.
 
-- `python -m pytest -q tests/test_candidates.py`: 19 passed. They cover ties, parallel roads, a junction, search limits, points without candidates and wrong CRS.
-- `python -m pytest -q`: 40 passed, 3 failed. The failures are all `test_synthetic_handoff_uses_same_segments_at_each_chunk_size` in `tests/test_ingestion_handoff.py`. Line 34 expects a speed of exactly 0, and this Mac gives 2.4e-11 m/s. They also failed on `main` before this work.
+- `python -m pytest -q tests/test_candidates.py`: 20 passed. They cover ties, duplicated points, parallel roads, a junction, search limits, points without candidates and wrong CRS.
+- `python -m pytest -q`: 41 passed, 3 failed. The failures are all `test_synthetic_handoff_uses_same_segments_at_each_chunk_size` in `tests/test_ingestion_handoff.py`. Line 34 expects a speed of exactly 0, and this Mac gives 2.4e-11 m/s. They also failed on `main` before this work.
 - Manual check with the area above (287 nodes, 472 edges) and 5,000 random points: 3,657 points had candidates. The nearest distances agreed with Shapely within 1e-6 m. The search took about 0.4 s. These are random points, so the counts say nothing about real taxi data.
 
 ## Next owner

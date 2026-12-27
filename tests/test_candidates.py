@@ -191,6 +191,12 @@ class TestBaseline(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not included"):
             nearest_road(points, build_candidates(points.head(1), self.network))
 
+    def test_duplicated_points(self):
+        points = gps([(30, 4), (31, 4)])
+        result = build_candidates(points, self.network)
+        with self.assertRaisesRegex(ValueError, "unique"):
+            nearest_road(pd.concat([points, points]), result)
+
     def test_cleaned_trajectory_from_xiang(self):
         path = FIXTURES / "xiang" / "rome_taxi_example.txt"
         points = segment_and_clean(read_rome_taxi(path, max_rows=9, source_id="fixture").points).points

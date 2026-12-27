@@ -22,6 +22,8 @@ def nearest_road(points, result):
     for col in ["point_id", "segment_id"]:
         if col not in points.columns or points[col].isna().any():
             raise ValueError(f"{col} must be present for every point")
+    if points["point_id"].duplicated().any():
+        raise ValueError("point_id must be unique")
 
     best = {}
     for i, row in result.candidates.iterrows():
