@@ -1,0 +1,81 @@
+{
+  "source": "CRAWDAD roma/taxi, DOI 10.15783/C7QC7M",
+  "window": {
+    "start_line": 1,
+    "max_rows": 50000,
+    "lines_read": 50000,
+    "parsed": 50000,
+    "rejected": 0,
+    "retained": 50000,
+    "vehicles": 96,
+    "segments": 469,
+    "cleaning_audit": {
+      "flag/implausible_speed": 345,
+      "split/time_gap": 28
+    }
+  },
+  "selection": {
+    "rule": "Longest cleaned segment with at least 20 points wholly inside inner box, stable segment-ID tie break, first 300 observations",
+    "inner_box_wsen": [
+      12.45,
+      41.88,
+      12.53,
+      41.93
+    ],
+    "eligible_segments": 113,
+    "points": 300,
+    "duration_s": 4399.788358,
+    "flagged_points": 1
+  },
+  "cleaning_config": {
+    "max_gap_s": 120,
+    "max_speed_m_s": 55,
+    "speed_action": "flag"
+  },
+  "roads": {
+    "source": "OpenStreetMap contributors, ODbL",
+    "snapshot": "2014-02-28T23:59:59Z",
+    "bbox_wsen": [
+      12.44,
+      41.87,
+      12.54,
+      41.94
+    ],
+    "network_type": "drive",
+    "crs": "EPSG:32633",
+    "nodes": 7720,
+    "directed_edges": 14906,
+    "graphml_sha256": "f52751a960f206951efd20ee59e0a8ca90e0ce739824d8382df185f988d1c735"
+  },
+  "candidate_config": {
+    "search_radius_m": 50,
+    "top_k": 8
+  },
+  "results": {
+    "candidate_rows": 1798,
+    "point_status": {
+      "matched": 300
+    },
+    "unmatched_reasons": {},
+    "segment_status": {
+      "matched": 1
+    },
+    "matched_fraction": 1.0,
+    "distance_m": {
+      "mean": 6.33605411,
+      "median": 4.0711785,
+      "p95": 21.48086285,
+      "max": 27.104858
+    },
+    "candidate_and_match_seconds": 0.151
+  },
+  "versions": {
+    "osmnx": "2.0.6",
+    "geopandas": "1.0.1",
+    "networkx": "3.2.1",
+    "shapely": "2.1.2",
+    "pandas": "2.3.0",
+    "numpy": "2.5.5",
+    "pyproj": "3.7.2"
+  }
+}
