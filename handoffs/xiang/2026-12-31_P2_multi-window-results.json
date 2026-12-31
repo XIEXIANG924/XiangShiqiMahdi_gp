@@ -1,0 +1,431 @@
+{
+  "source": "CRAWDAD roma/taxi, DOI 10.15783/C7QC7M",
+  "sampling": "In each 50000-line window, take the first 20 lexicographically sorted vehicles with >=20 inner-box observations, then each vehicle's first 300 inner-box observations in timestamp/source-line order. Freeze IDs before cleaning the full window.",
+  "inner_box_wsen": [
+    12.45,
+    41.88,
+    12.53,
+    41.93
+  ],
+  "roads": {
+    "source": "OpenStreetMap contributors, ODbL",
+    "snapshot": "2014-02-28T23:59:59Z",
+    "crs": "EPSG:32633",
+    "nodes": 7720,
+    "directed_edges": 14906,
+    "graphml_sha256": "f52751a960f206951efd20ee59e0a8ca90e0ce739824d8382df185f988d1c735"
+  },
+  "candidate_config": {
+    "search_radius_m": 50,
+    "top_k": 8
+  },
+  "versions": {
+    "osmnx": "2.0.6",
+    "geopandas": "1.0.1",
+    "networkx": "3.2.1",
+    "shapely": "2.1.2",
+    "pandas": "2.3.0",
+    "numpy": "2.5.5",
+    "pyproj": "3.7.2"
+  },
+  "windows": [
+    {
+      "start_line": 1,
+      "lines_read": 50000,
+      "parsed": 50000,
+      "rejected": 0,
+      "eligible_vehicles": 86,
+      "population_points": 4930,
+      "population_vehicles": 20,
+      "runs": [
+        {
+          "configuration": "default",
+          "cleaning_config": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 55.0,
+            "speed_action": "flag"
+          },
+          "window_retained": 50000,
+          "window_segments": 469,
+          "window_audit": {
+            "flag/implausible_speed": 345,
+            "split/time_gap": 28
+          },
+          "population_retained": 4930,
+          "population_dropped": 0,
+          "population_vehicles": 20,
+          "population_segments": 47,
+          "population_single_point_segments": 6,
+          "population_flagged": 23,
+          "population_audit": {
+            "flag/implausible_speed": 23,
+            "split/time_gap": 1
+          },
+          "candidate_rows": 31977,
+          "points_at_candidate_cap": 3230,
+          "point_status": {
+            "matched": 4865,
+            "unmatched": 65
+          },
+          "unmatched_reasons": {
+            "no_road_within_radius": 65
+          },
+          "segment_status": {
+            "matched": 40,
+            "partial": 7
+          },
+          "coverage_of_retained": 0.986815415821501,
+          "coverage_of_original_population": 0.986815415821501,
+          "distance_m": {
+            "mean": 6.235696044604317,
+            "median": 4.956231,
+            "p95": 14.532763,
+            "max": 49.418835
+          },
+          "common_points_with_default": 4930,
+          "common_assignments_equal": true
+        },
+        {
+          "configuration": "gap_60",
+          "cleaning_config": {
+            "max_gap_s": 60,
+            "max_speed_m_s": 55.0,
+            "speed_action": "flag"
+          },
+          "window_retained": 50000,
+          "window_segments": 497,
+          "window_audit": {
+            "flag/implausible_speed": 345,
+            "split/time_gap": 56
+          },
+          "population_retained": 4930,
+          "population_dropped": 0,
+          "population_vehicles": 20,
+          "population_segments": 51,
+          "population_single_point_segments": 7,
+          "population_flagged": 23,
+          "population_audit": {
+            "flag/implausible_speed": 23,
+            "split/time_gap": 5
+          },
+          "candidate_rows": 31977,
+          "points_at_candidate_cap": 3230,
+          "point_status": {
+            "matched": 4865,
+            "unmatched": 65
+          },
+          "unmatched_reasons": {
+            "no_road_within_radius": 65
+          },
+          "segment_status": {
+            "matched": 44,
+            "partial": 7
+          },
+          "coverage_of_retained": 0.986815415821501,
+          "coverage_of_original_population": 0.986815415821501,
+          "distance_m": {
+            "mean": 6.235696044604317,
+            "median": 4.956231,
+            "p95": 14.532763,
+            "max": 49.418835
+          },
+          "common_points_with_default": 4930,
+          "common_assignments_equal": true
+        },
+        {
+          "configuration": "speed_35",
+          "cleaning_config": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 35,
+            "speed_action": "flag"
+          },
+          "window_retained": 50000,
+          "window_segments": 710,
+          "window_audit": {
+            "flag/implausible_speed": 586,
+            "split/time_gap": 28
+          },
+          "population_retained": 4930,
+          "population_dropped": 0,
+          "population_vehicles": 20,
+          "population_segments": 53,
+          "population_single_point_segments": 7,
+          "population_flagged": 29,
+          "population_audit": {
+            "flag/implausible_speed": 29,
+            "split/time_gap": 1
+          },
+          "candidate_rows": 31977,
+          "points_at_candidate_cap": 3230,
+          "point_status": {
+            "matched": 4865,
+            "unmatched": 65
+          },
+          "unmatched_reasons": {
+            "no_road_within_radius": 65
+          },
+          "segment_status": {
+            "matched": 46,
+            "partial": 7
+          },
+          "coverage_of_retained": 0.986815415821501,
+          "coverage_of_original_population": 0.986815415821501,
+          "distance_m": {
+            "mean": 6.235696044604317,
+            "median": 4.956231,
+            "p95": 14.532763,
+            "max": 49.418835
+          },
+          "common_points_with_default": 4930,
+          "common_assignments_equal": true
+        },
+        {
+          "configuration": "drop_55",
+          "cleaning_config": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 55.0,
+            "speed_action": "drop"
+          },
+          "window_retained": 49534,
+          "window_segments": 124,
+          "window_audit": {
+            "drop/implausible_speed": 466,
+            "split/time_gap": 28
+          },
+          "population_retained": 4904,
+          "population_dropped": 26,
+          "population_vehicles": 20,
+          "population_segments": 21,
+          "population_single_point_segments": 0,
+          "population_flagged": 0,
+          "population_audit": {
+            "drop/implausible_speed": 26,
+            "split/time_gap": 1
+          },
+          "candidate_rows": 31834,
+          "points_at_candidate_cap": 3220,
+          "point_status": {
+            "matched": 4840,
+            "unmatched": 64
+          },
+          "unmatched_reasons": {
+            "no_road_within_radius": 64
+          },
+          "segment_status": {
+            "matched": 15,
+            "partial": 6
+          },
+          "coverage_of_retained": 0.9869494290375204,
+          "coverage_of_original_population": 0.9817444219066938,
+          "distance_m": {
+            "mean": 6.236505883057851,
+            "median": 4.956231,
+            "p95": 14.532763,
+            "max": 49.418835
+          },
+          "common_points_with_default": 4904,
+          "common_assignments_equal": true
+        }
+      ]
+    },
+    {
+      "start_line": 2000001,
+      "lines_read": 50000,
+      "parsed": 50000,
+      "rejected": 0,
+      "eligible_vehicles": 111,
+      "population_points": 4417,
+      "population_vehicles": 20,
+      "runs": [
+        {
+          "configuration": "default",
+          "cleaning_config": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 55.0,
+            "speed_action": "flag"
+          },
+          "window_retained": 50000,
+          "window_segments": 655,
+          "window_audit": {
+            "flag/implausible_speed": 474,
+            "split/time_gap": 30
+          },
+          "population_retained": 4417,
+          "population_dropped": 0,
+          "population_vehicles": 20,
+          "population_segments": 49,
+          "population_single_point_segments": 6,
+          "population_flagged": 26,
+          "population_audit": {
+            "flag/implausible_speed": 26,
+            "split/time_gap": 3
+          },
+          "candidate_rows": 25832,
+          "points_at_candidate_cap": 2073,
+          "point_status": {
+            "matched": 4370,
+            "unmatched": 47
+          },
+          "unmatched_reasons": {
+            "no_road_within_radius": 47
+          },
+          "segment_status": {
+            "matched": 42,
+            "partial": 7
+          },
+          "coverage_of_retained": 0.989359293638216,
+          "coverage_of_original_population": 0.989359293638216,
+          "distance_m": {
+            "mean": 5.2747644581235695,
+            "median": 4.131857,
+            "p95": 13.076936,
+            "max": 49.615403
+          },
+          "common_points_with_default": 4417,
+          "common_assignments_equal": true
+        },
+        {
+          "configuration": "gap_60",
+          "cleaning_config": {
+            "max_gap_s": 60,
+            "max_speed_m_s": 55.0,
+            "speed_action": "flag"
+          },
+          "window_retained": 50000,
+          "window_segments": 674,
+          "window_audit": {
+            "flag/implausible_speed": 474,
+            "split/time_gap": 49
+          },
+          "population_retained": 4417,
+          "population_dropped": 0,
+          "population_vehicles": 20,
+          "population_segments": 52,
+          "population_single_point_segments": 6,
+          "population_flagged": 26,
+          "population_audit": {
+            "flag/implausible_speed": 26,
+            "split/time_gap": 5
+          },
+          "candidate_rows": 25832,
+          "points_at_candidate_cap": 2073,
+          "point_status": {
+            "matched": 4370,
+            "unmatched": 47
+          },
+          "unmatched_reasons": {
+            "no_road_within_radius": 47
+          },
+          "segment_status": {
+            "matched": 45,
+            "partial": 7
+          },
+          "coverage_of_retained": 0.989359293638216,
+          "coverage_of_original_population": 0.989359293638216,
+          "distance_m": {
+            "mean": 5.2747644581235695,
+            "median": 4.131857,
+            "p95": 13.076936,
+            "max": 49.615403
+          },
+          "common_points_with_default": 4417,
+          "common_assignments_equal": true
+        },
+        {
+          "configuration": "speed_35",
+          "cleaning_config": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 35,
+            "speed_action": "flag"
+          },
+          "window_retained": 50000,
+          "window_segments": 1163,
+          "window_audit": {
+            "flag/implausible_speed": 982,
+            "split/time_gap": 30
+          },
+          "population_retained": 4417,
+          "population_dropped": 0,
+          "population_vehicles": 20,
+          "population_segments": 59,
+          "population_single_point_segments": 9,
+          "population_flagged": 36,
+          "population_audit": {
+            "flag/implausible_speed": 36,
+            "split/time_gap": 3
+          },
+          "candidate_rows": 25832,
+          "points_at_candidate_cap": 2073,
+          "point_status": {
+            "matched": 4370,
+            "unmatched": 47
+          },
+          "unmatched_reasons": {
+            "no_road_within_radius": 47
+          },
+          "segment_status": {
+            "matched": 52,
+            "partial": 7
+          },
+          "coverage_of_retained": 0.989359293638216,
+          "coverage_of_original_population": 0.989359293638216,
+          "distance_m": {
+            "mean": 5.2747644581235695,
+            "median": 4.131857,
+            "p95": 13.076936,
+            "max": 49.615403
+          },
+          "common_points_with_default": 4417,
+          "common_assignments_equal": true
+        },
+        {
+          "configuration": "drop_55",
+          "cleaning_config": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 55.0,
+            "speed_action": "drop"
+          },
+          "window_retained": 49414,
+          "window_segments": 181,
+          "window_audit": {
+            "drop/implausible_speed": 586,
+            "split/time_gap": 30
+          },
+          "population_retained": 4392,
+          "population_dropped": 25,
+          "population_vehicles": 20,
+          "population_segments": 23,
+          "population_single_point_segments": 0,
+          "population_flagged": 0,
+          "population_audit": {
+            "drop/implausible_speed": 25,
+            "split/time_gap": 3
+          },
+          "candidate_rows": 25663,
+          "points_at_candidate_cap": 2058,
+          "point_status": {
+            "matched": 4345,
+            "unmatched": 47
+          },
+          "unmatched_reasons": {
+            "no_road_within_radius": 47
+          },
+          "segment_status": {
+            "matched": 16,
+            "partial": 7
+          },
+          "coverage_of_retained": 0.9892987249544627,
+          "coverage_of_original_population": 0.9836993434457777,
+          "distance_m": {
+            "mean": 5.285012703797468,
+            "median": 4.135445,
+            "p95": 13.076936,
+            "max": 49.615403
+          },
+          "common_points_with_default": 4392,
+          "common_assignments_equal": true
+        }
+      ]
+    }
+  ]
+}

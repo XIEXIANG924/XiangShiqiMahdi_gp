@@ -31,7 +31,9 @@ def test_synthetic_handoff_uses_same_segments_at_each_chunk_size(chunk_size):
     ]
     first_step = cleaned.points.groupby("segment_id", sort=False).cumcount().eq(0)
     assert cleaned.points["distance_m"].isna().equals(first_step)
-    assert cleaned.points.loc[cleaned.points["source_line"].isin([4, 8]), "speed_m_s"].tolist() == [0, 0]
+    # Geodesic calculations can leave tiny residual speeds across platforms.
+    stop_speeds = cleaned.points.loc[cleaned.points["source_line"].isin([4, 8]), "speed_m_s"]
+    assert stop_speeds.tolist() == pytest.approx([0, 0], abs=1e-9, rel=0)
 
 
 def test_line_window_matches_full_source_ids_and_counts_rejected_rows():
