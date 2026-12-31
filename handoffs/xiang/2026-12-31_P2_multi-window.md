@@ -75,4 +75,6 @@ runpy.run_path('handoffs/xiang/p2_multi_window.py', run_name='__main__')
 
 Assertions checked parsed/rejected accounting, full-window and selected-population drop accounting, output point identity and ordering, unique point IDs, candidate limits, distance bounds, explicit unmatched reasons, and equality of assignments on points shared with the default run. All eight runs passed. `git diff --check` also passed.
 
+During PR #6 review on 2026-12-31, the full suite again returned 44 passed with the same dependency warning. All eight real-data runs were repeated using the cached roads, writing to `outputs/pr6-review.json`. A complete parsed-JSON equality check against the committed results passed, including every aggregate field and environment version.
+
 Sampling is deterministic and favors early lexicographic vehicle IDs and central-city observations. The two line windows can cover overlapping times and vehicles. Results characterize these selected windows and require broader sampling and truth data for general performance claims. The current provisional cleaning defaults remain suitable for further integration testing. Mahdi's HMM implementation and continuity-aware evaluation remain pending in the repository.

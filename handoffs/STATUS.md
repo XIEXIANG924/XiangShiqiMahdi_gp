@@ -4,7 +4,7 @@ Updated 2026-12-31 CET. P0 was merged into `main` in [PR #1](https://github.com/
 
 | Member | Phase / feature | Branch | Progress | Evidence |
 |---|---|---|---|---|
-| Xiang | P1 cleaning and P2 real-data integration | `main`, follow-up `experiment/xiang-multi-window` | P1 and 300-point baseline experiment merged. Follow-up fixes the float assertion and completes eight runs on 9,347 fixed observations. Follow-up review pending. | [PR #3](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/3), [PR #5](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/5), [multi-window results and verification](xiang/2026-12-31_P2_multi-window.md) |
+| Xiang | P1 cleaning and P2 real-data integration | `main` | Ingestion, cleaning, baseline integration and float-assertion correction complete. All eight runs on 9,347 fixed observations reproduced exactly during PR #6 review. | [PR #3](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/3), [PR #5](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/5), [PR #6](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/6), [multi-window results and verification](xiang/2026-12-31_P2_multi-window.md) |
 | Shiqi | P1 road candidates and baseline | `main` | P1 merged. Real-data integration verified through Xiang's P2 experiments. | [P1 handoff](shiqi/2026-12-27_P1_road-candidates.md), [PR #4](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/4), [first real-data experiment](xiang/2026-12-30_P2_real-baseline.md) |
 | Mahdi | P1 HMM and metrics | `feature/mahdi-hmm-evaluation` | No repository update recorded | None |
 
