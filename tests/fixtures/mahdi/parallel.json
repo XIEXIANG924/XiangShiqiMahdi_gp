@@ -1,0 +1,8 @@
+{
+  "note": "Invented eastbound roads 20 m apart with no crossing. All offsets are metres in EPSG:32633.",
+  "origin": [292600, 4641700],
+  "nodes": [[0, 0], [100, 0], [0, 20], [100, 20]],
+  "edges": [[0, 1, 0], [2, 3, 0]],
+  "observations": [[10, 1], [40, 13], [70, 2]],
+  "truth": [[0, 1, 0], [0, 1, 0], [0, 1, 0]]
+}
