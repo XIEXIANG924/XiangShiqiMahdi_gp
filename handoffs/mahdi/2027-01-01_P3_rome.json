@@ -1,0 +1,1083 @@
+{
+  "source": "Bracciale et al., CRAWDAD roma/taxi, DOI 10.15783/C7QC7M",
+  "sampling": "P2 fixed IDs, full-window cleaning, split at omitted retained observations",
+  "roads": {
+    "source": "OpenStreetMap contributors, ODbL",
+    "snapshot": "2014-02-28T23:59:59Z",
+    "nodes": 7720,
+    "directed_edges": 14906,
+    "crs": "EPSG:32633",
+    "bounds_wsen": [
+      12.44,
+      41.87,
+      12.54,
+      41.94
+    ],
+    "filter": "OSMnx drive",
+    "graphml_sha256": "f52751a960f206951efd20ee59e0a8ca90e0ce739824d8382df185f988d1c735"
+  },
+  "search": {
+    "search_radius_m": 50,
+    "top_k": 8
+  },
+  "model": {
+    "sigma_m": 10.0,
+    "beta_m": 20.0,
+    "max_route_m": 1000.0
+  },
+  "python": "3.12.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "geopandas": "1.1.3",
+    "numpy": "2.5.4",
+    "shapely": "2.1.2",
+    "networkx": "3.5",
+    "pyproj": "3.7.2",
+    "osmnx": "2.0.6"
+  },
+  "continuous": {
+    "eligible_segments": 113,
+    "flagged": 1,
+    "candidate_rows": 1798,
+    "cleaning": {
+      "max_gap_s": 120.0,
+      "max_speed_m_s": 55.0,
+      "speed_action": "flag"
+    },
+    "nearest": {
+      "eligible": 300,
+      "matched": 300,
+      "unmatched": 0,
+      "coverage": {
+        "numerator": 300,
+        "denominator": 300,
+        "rate": 1.0
+      },
+      "segments": 1,
+      "segment_status": {
+        "matched": 1
+      },
+      "segments_with_failed_or_missing_steps": 1,
+      "reasons": {},
+      "residual_m": {
+        "n": 300,
+        "mean": 6.33605411,
+        "median": 4.0711785,
+        "p95": 21.48086285
+      },
+      "within_segment_pairs": 299,
+      "excluded_pairs": 0,
+      "no_path": 0,
+      "route_limit": 7,
+      "other_restarts": 0,
+      "continuity": {
+        "numerator": 292,
+        "denominator": 299,
+        "rate": 0.9765886287625418
+      },
+      "connected_over_all_pairs": {
+        "numerator": 292,
+        "denominator": 299,
+        "rate": 0.9765886287625418
+      },
+      "elapsed_s": 0.19627289986237884,
+      "points_per_s": 1528.4840658611135
+    },
+    "hmm": {
+      "eligible": 300,
+      "matched": 300,
+      "unmatched": 0,
+      "coverage": {
+        "numerator": 300,
+        "denominator": 300,
+        "rate": 1.0
+      },
+      "segments": 1,
+      "segment_status": {
+        "partial": 1
+      },
+      "segments_with_failed_or_missing_steps": 1,
+      "reasons": {
+        "restart_route_limit": 1
+      },
+      "residual_m": {
+        "n": 300,
+        "mean": 10.305236396666666,
+        "median": 7.745713,
+        "p95": 24.942949600000002
+      },
+      "within_segment_pairs": 299,
+      "excluded_pairs": 0,
+      "no_path": 0,
+      "route_limit": 1,
+      "other_restarts": 0,
+      "continuity": {
+        "numerator": 298,
+        "denominator": 299,
+        "rate": 0.9966555183946488
+      },
+      "connected_over_all_pairs": {
+        "numerator": 298,
+        "denominator": 299,
+        "rate": 0.9966555183946488
+      },
+      "elapsed_s": 0.5258047999814153,
+      "points_per_s": 570.5539394288595
+    },
+    "common_residual_m": {
+      "nearest": {
+        "n": 300,
+        "mean": 6.33605411,
+        "median": 4.0711785,
+        "p95": 21.48086285
+      },
+      "hmm": {
+        "n": 300,
+        "mean": 10.305236396666666,
+        "median": 7.745713,
+        "p95": 24.942949600000002
+      }
+    },
+    "different_directed_edges": 162
+  },
+  "windows": [
+    {
+      "start_line": 1,
+      "lines_read": 50000,
+      "rejected": 0,
+      "population": 4930,
+      "runs": [
+        {
+          "configuration": "default",
+          "cleaning": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 55.0,
+            "speed_action": "flag"
+          },
+          "dropped": 0,
+          "flagged": 23,
+          "original_segments": 47,
+          "selection_breaks": 6,
+          "singletons": 6,
+          "candidate_rows": 31977,
+          "nearest": {
+            "eligible": 4930,
+            "matched": 4865,
+            "unmatched": 65,
+            "coverage": {
+              "numerator": 4865,
+              "denominator": 4930,
+              "rate": 0.986815415821501
+            },
+            "segments": 53,
+            "segment_status": {
+              "matched": 45,
+              "partial": 8
+            },
+            "segments_with_failed_or_missing_steps": 27,
+            "reasons": {
+              "no_road_within_radius": 65
+            },
+            "residual_m": {
+              "n": 4865,
+              "mean": 6.235696044604317,
+              "median": 4.956231,
+              "p95": 14.532763
+            },
+            "within_segment_pairs": 4877,
+            "excluded_pairs": 74,
+            "no_path": 3,
+            "route_limit": 205,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4595,
+              "denominator": 4803,
+              "rate": 0.9566937330834895
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4595,
+              "denominator": 4877,
+              "rate": 0.9421775681771581
+            },
+            "elapsed_s": 2.7993680997751653,
+            "points_per_s": 1761.1117310352859
+          },
+          "hmm": {
+            "eligible": 4930,
+            "matched": 4865,
+            "unmatched": 65,
+            "coverage": {
+              "numerator": 4865,
+              "denominator": 4930,
+              "rate": 0.986815415821501
+            },
+            "segments": 53,
+            "segment_status": {
+              "matched": 35,
+              "too_short": 6,
+              "partial": 12
+            },
+            "segments_with_failed_or_missing_steps": 12,
+            "reasons": {
+              "no_road_within_radius": 65,
+              "restart_route_limit": 16
+            },
+            "residual_m": {
+              "n": 4865,
+              "mean": 8.65854240308325,
+              "median": 6.026573,
+              "p95": 23.912033400000013
+            },
+            "within_segment_pairs": 4877,
+            "excluded_pairs": 74,
+            "no_path": 0,
+            "route_limit": 16,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4787,
+              "denominator": 4803,
+              "rate": 0.99666874869873
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4787,
+              "denominator": 4877,
+              "rate": 0.9815460323969654
+            },
+            "elapsed_s": 4.609753500204533,
+            "points_per_s": 1069.4715020621509
+          },
+          "common_residual_m": {
+            "nearest": {
+              "n": 4865,
+              "mean": 6.235696044604317,
+              "median": 4.956231,
+              "p95": 14.532763
+            },
+            "hmm": {
+              "n": 4865,
+              "mean": 8.65854240308325,
+              "median": 6.026573,
+              "p95": 23.912033400000013
+            }
+          },
+          "different_directed_edges": 1751
+        },
+        {
+          "configuration": "gap_60",
+          "cleaning": {
+            "max_gap_s": 60,
+            "max_speed_m_s": 55.0,
+            "speed_action": "flag"
+          },
+          "dropped": 0,
+          "flagged": 23,
+          "original_segments": 51,
+          "selection_breaks": 6,
+          "singletons": 7,
+          "candidate_rows": 31977,
+          "nearest": {
+            "eligible": 4930,
+            "matched": 4865,
+            "unmatched": 65,
+            "coverage": {
+              "numerator": 4865,
+              "denominator": 4930,
+              "rate": 0.986815415821501
+            },
+            "segments": 57,
+            "segment_status": {
+              "matched": 49,
+              "partial": 8
+            },
+            "segments_with_failed_or_missing_steps": 29,
+            "reasons": {
+              "no_road_within_radius": 65
+            },
+            "residual_m": {
+              "n": 4865,
+              "mean": 6.235696044604317,
+              "median": 4.956231,
+              "p95": 14.532763
+            },
+            "within_segment_pairs": 4873,
+            "excluded_pairs": 74,
+            "no_path": 3,
+            "route_limit": 203,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4593,
+              "denominator": 4799,
+              "rate": 0.9570743904980205
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4593,
+              "denominator": 4873,
+              "rate": 0.9425405294479786
+            },
+            "elapsed_s": 1.4217413999140263,
+            "points_per_s": 3467.5785626683733
+          },
+          "hmm": {
+            "eligible": 4930,
+            "matched": 4865,
+            "unmatched": 65,
+            "coverage": {
+              "numerator": 4865,
+              "denominator": 4930,
+              "rate": 0.986815415821501
+            },
+            "segments": 57,
+            "segment_status": {
+              "matched": 38,
+              "too_short": 7,
+              "partial": 12
+            },
+            "segments_with_failed_or_missing_steps": 12,
+            "reasons": {
+              "no_road_within_radius": 65,
+              "restart_route_limit": 16
+            },
+            "residual_m": {
+              "n": 4865,
+              "mean": 8.642607737307296,
+              "median": 6.00943,
+              "p95": 23.696566600000022
+            },
+            "within_segment_pairs": 4873,
+            "excluded_pairs": 74,
+            "no_path": 0,
+            "route_limit": 16,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4783,
+              "denominator": 4799,
+              "rate": 0.9966659720775162
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4783,
+              "denominator": 4873,
+              "rate": 0.9815308844654217
+            },
+            "elapsed_s": 2.9413879001513124,
+            "points_per_s": 1676.0795132618816
+          },
+          "common_residual_m": {
+            "nearest": {
+              "n": 4865,
+              "mean": 6.235696044604317,
+              "median": 4.956231,
+              "p95": 14.532763
+            },
+            "hmm": {
+              "n": 4865,
+              "mean": 8.642607737307296,
+              "median": 6.00943,
+              "p95": 23.696566600000022
+            }
+          },
+          "different_directed_edges": 1748
+        },
+        {
+          "configuration": "speed_35",
+          "cleaning": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 35,
+            "speed_action": "flag"
+          },
+          "dropped": 0,
+          "flagged": 29,
+          "original_segments": 53,
+          "selection_breaks": 6,
+          "singletons": 7,
+          "candidate_rows": 31977,
+          "nearest": {
+            "eligible": 4930,
+            "matched": 4865,
+            "unmatched": 65,
+            "coverage": {
+              "numerator": 4865,
+              "denominator": 4930,
+              "rate": 0.986815415821501
+            },
+            "segments": 59,
+            "segment_status": {
+              "matched": 51,
+              "partial": 8
+            },
+            "segments_with_failed_or_missing_steps": 30,
+            "reasons": {
+              "no_road_within_radius": 65
+            },
+            "residual_m": {
+              "n": 4865,
+              "mean": 6.235696044604317,
+              "median": 4.956231,
+              "p95": 14.532763
+            },
+            "within_segment_pairs": 4871,
+            "excluded_pairs": 74,
+            "no_path": 3,
+            "route_limit": 203,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4591,
+              "denominator": 4797,
+              "rate": 0.9570564936418595
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4591,
+              "denominator": 4871,
+              "rate": 0.9425169369739274
+            },
+            "elapsed_s": 0.8983386000618339,
+            "points_per_s": 5487.90845641127
+          },
+          "hmm": {
+            "eligible": 4930,
+            "matched": 4865,
+            "unmatched": 65,
+            "coverage": {
+              "numerator": 4865,
+              "denominator": 4930,
+              "rate": 0.986815415821501
+            },
+            "segments": 59,
+            "segment_status": {
+              "matched": 40,
+              "too_short": 7,
+              "partial": 12
+            },
+            "segments_with_failed_or_missing_steps": 12,
+            "reasons": {
+              "no_road_within_radius": 65,
+              "restart_route_limit": 16
+            },
+            "residual_m": {
+              "n": 4865,
+              "mean": 8.659906309763619,
+              "median": 6.045253,
+              "p95": 23.912033400000013
+            },
+            "within_segment_pairs": 4871,
+            "excluded_pairs": 74,
+            "no_path": 0,
+            "route_limit": 16,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4781,
+              "denominator": 4797,
+              "rate": 0.9966645820304357
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4781,
+              "denominator": 4871,
+              "rate": 0.9815233011701909
+            },
+            "elapsed_s": 2.30154350027442,
+            "points_per_s": 2142.0407649962654
+          },
+          "common_residual_m": {
+            "nearest": {
+              "n": 4865,
+              "mean": 6.235696044604317,
+              "median": 4.956231,
+              "p95": 14.532763
+            },
+            "hmm": {
+              "n": 4865,
+              "mean": 8.659906309763619,
+              "median": 6.045253,
+              "p95": 23.912033400000013
+            }
+          },
+          "different_directed_edges": 1752
+        },
+        {
+          "configuration": "drop_55",
+          "cleaning": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 55.0,
+            "speed_action": "drop"
+          },
+          "dropped": 26,
+          "flagged": 0,
+          "original_segments": 21,
+          "selection_breaks": 9,
+          "singletons": 0,
+          "candidate_rows": 31834,
+          "nearest": {
+            "eligible": 4904,
+            "matched": 4840,
+            "unmatched": 64,
+            "coverage": {
+              "numerator": 4840,
+              "denominator": 4904,
+              "rate": 0.9869494290375204
+            },
+            "segments": 30,
+            "segment_status": {
+              "matched": 23,
+              "partial": 7
+            },
+            "segments_with_failed_or_missing_steps": 21,
+            "reasons": {
+              "no_road_within_radius": 64
+            },
+            "residual_m": {
+              "n": 4840,
+              "mean": 6.236505883057851,
+              "median": 4.956231,
+              "p95": 14.532763
+            },
+            "within_segment_pairs": 4874,
+            "excluded_pairs": 73,
+            "no_path": 3,
+            "route_limit": 210,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4588,
+              "denominator": 4801,
+              "rate": 0.9556342428660696
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4588,
+              "denominator": 4874,
+              "rate": 0.9413212966762413
+            },
+            "elapsed_s": 0.8710985998623073,
+            "points_per_s": 5629.672692362455
+          },
+          "hmm": {
+            "eligible": 4904,
+            "matched": 4840,
+            "unmatched": 64,
+            "coverage": {
+              "numerator": 4840,
+              "denominator": 4904,
+              "rate": 0.9869494290375204
+            },
+            "segments": 30,
+            "segment_status": {
+              "matched": 18,
+              "partial": 12
+            },
+            "segments_with_failed_or_missing_steps": 12,
+            "reasons": {
+              "no_road_within_radius": 64,
+              "restart_route_limit": 20
+            },
+            "residual_m": {
+              "n": 4840,
+              "mean": 8.676962560950413,
+              "median": 6.0883795,
+              "p95": 23.931598600000022
+            },
+            "within_segment_pairs": 4874,
+            "excluded_pairs": 73,
+            "no_path": 0,
+            "route_limit": 20,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4781,
+              "denominator": 4801,
+              "rate": 0.9958342012080816
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4781,
+              "denominator": 4874,
+              "rate": 0.9809191629052113
+            },
+            "elapsed_s": 2.2327250000089407,
+            "points_per_s": 2196.419173870657
+          },
+          "common_residual_m": {
+            "nearest": {
+              "n": 4840,
+              "mean": 6.236505883057851,
+              "median": 4.956231,
+              "p95": 14.532763
+            },
+            "hmm": {
+              "n": 4840,
+              "mean": 8.676962560950413,
+              "median": 6.0883795,
+              "p95": 23.931598600000022
+            }
+          },
+          "different_directed_edges": 1750
+        }
+      ]
+    },
+    {
+      "start_line": 2000001,
+      "lines_read": 50000,
+      "rejected": 0,
+      "population": 4417,
+      "runs": [
+        {
+          "configuration": "default",
+          "cleaning": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 55.0,
+            "speed_action": "flag"
+          },
+          "dropped": 0,
+          "flagged": 26,
+          "original_segments": 49,
+          "selection_breaks": 2,
+          "singletons": 6,
+          "candidate_rows": 25832,
+          "nearest": {
+            "eligible": 4417,
+            "matched": 4370,
+            "unmatched": 47,
+            "coverage": {
+              "numerator": 4370,
+              "denominator": 4417,
+              "rate": 0.989359293638216
+            },
+            "segments": 51,
+            "segment_status": {
+              "partial": 7,
+              "matched": 44
+            },
+            "segments_with_failed_or_missing_steps": 32,
+            "reasons": {
+              "no_road_within_radius": 47
+            },
+            "residual_m": {
+              "n": 4370,
+              "mean": 5.2747644581235695,
+              "median": 4.131857,
+              "p95": 13.076936
+            },
+            "within_segment_pairs": 4366,
+            "excluded_pairs": 58,
+            "no_path": 26,
+            "route_limit": 170,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4112,
+              "denominator": 4308,
+              "rate": 0.9545032497678737
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4112,
+              "denominator": 4366,
+              "rate": 0.9418231791113147
+            },
+            "elapsed_s": 0.7522116000764072,
+            "points_per_s": 5872.017926274117
+          },
+          "hmm": {
+            "eligible": 4417,
+            "matched": 4370,
+            "unmatched": 47,
+            "coverage": {
+              "numerator": 4370,
+              "denominator": 4417,
+              "rate": 0.989359293638216
+            },
+            "segments": 51,
+            "segment_status": {
+              "partial": 12,
+              "matched": 33,
+              "too_short": 6
+            },
+            "segments_with_failed_or_missing_steps": 12,
+            "reasons": {
+              "restart_route_limit": 61,
+              "no_road_within_radius": 47,
+              "restart_no_path": 2
+            },
+            "residual_m": {
+              "n": 4370,
+              "mean": 7.6170792604119,
+              "median": 5.490285500000001,
+              "p95": 24.43611180000003
+            },
+            "within_segment_pairs": 4366,
+            "excluded_pairs": 58,
+            "no_path": 2,
+            "route_limit": 61,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4245,
+              "denominator": 4308,
+              "rate": 0.9853760445682451
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4245,
+              "denominator": 4366,
+              "rate": 0.9722858451672011
+            },
+            "elapsed_s": 2.02721090009436,
+            "points_per_s": 2178.8556877798965
+          },
+          "common_residual_m": {
+            "nearest": {
+              "n": 4370,
+              "mean": 5.2747644581235695,
+              "median": 4.131857,
+              "p95": 13.076936
+            },
+            "hmm": {
+              "n": 4370,
+              "mean": 7.6170792604119,
+              "median": 5.490285500000001,
+              "p95": 24.43611180000003
+            }
+          },
+          "different_directed_edges": 1553
+        },
+        {
+          "configuration": "gap_60",
+          "cleaning": {
+            "max_gap_s": 60,
+            "max_speed_m_s": 55.0,
+            "speed_action": "flag"
+          },
+          "dropped": 0,
+          "flagged": 26,
+          "original_segments": 52,
+          "selection_breaks": 1,
+          "singletons": 6,
+          "candidate_rows": 25832,
+          "nearest": {
+            "eligible": 4417,
+            "matched": 4370,
+            "unmatched": 47,
+            "coverage": {
+              "numerator": 4370,
+              "denominator": 4417,
+              "rate": 0.989359293638216
+            },
+            "segments": 53,
+            "segment_status": {
+              "partial": 7,
+              "matched": 46
+            },
+            "segments_with_failed_or_missing_steps": 32,
+            "reasons": {
+              "no_road_within_radius": 47
+            },
+            "residual_m": {
+              "n": 4370,
+              "mean": 5.2747644581235695,
+              "median": 4.131857,
+              "p95": 13.076936
+            },
+            "within_segment_pairs": 4364,
+            "excluded_pairs": 58,
+            "no_path": 26,
+            "route_limit": 170,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4110,
+              "denominator": 4306,
+              "rate": 0.9544821179749187
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4110,
+              "denominator": 4364,
+              "rate": 0.9417965169569202
+            },
+            "elapsed_s": 0.6871596002019942,
+            "points_per_s": 6427.909904338962
+          },
+          "hmm": {
+            "eligible": 4417,
+            "matched": 4370,
+            "unmatched": 47,
+            "coverage": {
+              "numerator": 4370,
+              "denominator": 4417,
+              "rate": 0.989359293638216
+            },
+            "segments": 53,
+            "segment_status": {
+              "partial": 12,
+              "matched": 35,
+              "too_short": 6
+            },
+            "segments_with_failed_or_missing_steps": 12,
+            "reasons": {
+              "restart_route_limit": 61,
+              "no_road_within_radius": 47,
+              "restart_no_path": 2
+            },
+            "residual_m": {
+              "n": 4370,
+              "mean": 7.616881851029748,
+              "median": 5.490285500000001,
+              "p95": 24.43611180000003
+            },
+            "within_segment_pairs": 4364,
+            "excluded_pairs": 58,
+            "no_path": 2,
+            "route_limit": 61,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4243,
+              "denominator": 4306,
+              "rate": 0.9853692522062238
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4243,
+              "denominator": 4364,
+              "rate": 0.9722731439046746
+            },
+            "elapsed_s": 1.8566284999251366,
+            "points_per_s": 2379.0435190336157
+          },
+          "common_residual_m": {
+            "nearest": {
+              "n": 4370,
+              "mean": 5.2747644581235695,
+              "median": 4.131857,
+              "p95": 13.076936
+            },
+            "hmm": {
+              "n": 4370,
+              "mean": 7.616881851029748,
+              "median": 5.490285500000001,
+              "p95": 24.43611180000003
+            }
+          },
+          "different_directed_edges": 1552
+        },
+        {
+          "configuration": "speed_35",
+          "cleaning": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 35,
+            "speed_action": "flag"
+          },
+          "dropped": 0,
+          "flagged": 36,
+          "original_segments": 59,
+          "selection_breaks": 2,
+          "singletons": 9,
+          "candidate_rows": 25832,
+          "nearest": {
+            "eligible": 4417,
+            "matched": 4370,
+            "unmatched": 47,
+            "coverage": {
+              "numerator": 4370,
+              "denominator": 4417,
+              "rate": 0.989359293638216
+            },
+            "segments": 61,
+            "segment_status": {
+              "partial": 7,
+              "matched": 54
+            },
+            "segments_with_failed_or_missing_steps": 34,
+            "reasons": {
+              "no_road_within_radius": 47
+            },
+            "residual_m": {
+              "n": 4370,
+              "mean": 5.2747644581235695,
+              "median": 4.131857,
+              "p95": 13.076936
+            },
+            "within_segment_pairs": 4356,
+            "excluded_pairs": 58,
+            "no_path": 26,
+            "route_limit": 169,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4103,
+              "denominator": 4298,
+              "rate": 0.9546300604932527
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4103,
+              "denominator": 4356,
+              "rate": 0.9419191919191919
+            },
+            "elapsed_s": 0.7172989002428949,
+            "points_per_s": 6157.823465927936
+          },
+          "hmm": {
+            "eligible": 4417,
+            "matched": 4370,
+            "unmatched": 47,
+            "coverage": {
+              "numerator": 4370,
+              "denominator": 4417,
+              "rate": 0.989359293638216
+            },
+            "segments": 61,
+            "segment_status": {
+              "partial": 12,
+              "matched": 40,
+              "too_short": 9
+            },
+            "segments_with_failed_or_missing_steps": 12,
+            "reasons": {
+              "restart_route_limit": 61,
+              "no_road_within_radius": 47,
+              "restart_no_path": 2
+            },
+            "residual_m": {
+              "n": 4370,
+              "mean": 7.6170792604119,
+              "median": 5.490285500000001,
+              "p95": 24.43611180000003
+            },
+            "within_segment_pairs": 4356,
+            "excluded_pairs": 58,
+            "no_path": 2,
+            "route_limit": 61,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4235,
+              "denominator": 4298,
+              "rate": 0.9853420195439739
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4235,
+              "denominator": 4356,
+              "rate": 0.9722222222222222
+            },
+            "elapsed_s": 1.989153599832207,
+            "points_per_s": 2220.5424459793308
+          },
+          "common_residual_m": {
+            "nearest": {
+              "n": 4370,
+              "mean": 5.2747644581235695,
+              "median": 4.131857,
+              "p95": 13.076936
+            },
+            "hmm": {
+              "n": 4370,
+              "mean": 7.6170792604119,
+              "median": 5.490285500000001,
+              "p95": 24.43611180000003
+            }
+          },
+          "different_directed_edges": 1552
+        },
+        {
+          "configuration": "drop_55",
+          "cleaning": {
+            "max_gap_s": 120.0,
+            "max_speed_m_s": 55.0,
+            "speed_action": "drop"
+          },
+          "dropped": 25,
+          "flagged": 0,
+          "original_segments": 23,
+          "selection_breaks": 2,
+          "singletons": 0,
+          "candidate_rows": 25663,
+          "nearest": {
+            "eligible": 4392,
+            "matched": 4345,
+            "unmatched": 47,
+            "coverage": {
+              "numerator": 4345,
+              "denominator": 4392,
+              "rate": 0.9892987249544627
+            },
+            "segments": 25,
+            "segment_status": {
+              "partial": 7,
+              "matched": 18
+            },
+            "segments_with_failed_or_missing_steps": 24,
+            "reasons": {
+              "no_road_within_radius": 47
+            },
+            "residual_m": {
+              "n": 4345,
+              "mean": 5.285012703797468,
+              "median": 4.135445,
+              "p95": 13.076936
+            },
+            "within_segment_pairs": 4367,
+            "excluded_pairs": 58,
+            "no_path": 27,
+            "route_limit": 170,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4112,
+              "denominator": 4309,
+              "rate": 0.9542817359016013
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4112,
+              "denominator": 4367,
+              "rate": 0.9416075108770323
+            },
+            "elapsed_s": 0.7835735999979079,
+            "points_per_s": 5605.089298582452
+          },
+          "hmm": {
+            "eligible": 4392,
+            "matched": 4345,
+            "unmatched": 47,
+            "coverage": {
+              "numerator": 4345,
+              "denominator": 4392,
+              "rate": 0.9892987249544627
+            },
+            "segments": 25,
+            "segment_status": {
+              "partial": 12,
+              "matched": 13
+            },
+            "segments_with_failed_or_missing_steps": 12,
+            "reasons": {
+              "restart_route_limit": 61,
+              "no_road_within_radius": 47,
+              "restart_no_path": 3
+            },
+            "residual_m": {
+              "n": 4345,
+              "mean": 7.648173110011508,
+              "median": 5.511566,
+              "p95": 24.659061000000033
+            },
+            "within_segment_pairs": 4367,
+            "excluded_pairs": 58,
+            "no_path": 3,
+            "route_limit": 61,
+            "other_restarts": 0,
+            "continuity": {
+              "numerator": 4245,
+              "denominator": 4309,
+              "rate": 0.9851473659781852
+            },
+            "connected_over_all_pairs": {
+              "numerator": 4245,
+              "denominator": 4367,
+              "rate": 0.9720632012823449
+            },
+            "elapsed_s": 2.114018800202757,
+            "points_per_s": 2077.5595749568356
+          },
+          "common_residual_m": {
+            "nearest": {
+              "n": 4345,
+              "mean": 5.285012703797468,
+              "median": 4.135445,
+              "p95": 13.076936
+            },
+            "hmm": {
+              "n": 4345,
+              "mean": 7.648173110011508,
+              "median": 5.511566,
+              "p95": 24.659061000000033
+            }
+          },
+          "different_directed_edges": 1550
+        }
+      ]
+    }
+  ]
+}
