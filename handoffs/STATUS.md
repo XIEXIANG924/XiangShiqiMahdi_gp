@@ -1,5 +1,7 @@
 # Team handoff status
 
+**Early-submission target is 10 January 2027**, selected by Xiang on 2 January. The [submission-readiness audit](../docs/SUBMISSION_READINESS.md) records completed checks and remaining course/team decisions. Clean Windows wheel installation, dependency checks, all 80 tests and the offline Jupyter notebook now pass. [Tested dependencies](../requirements-tested.txt) are recorded for reproduction. Native macOS confirmation and official submission instructions remain pending.
+
 Updated 2027-01-02 CET. P0 was merged into `main` in [PR #1](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/1). Xiang's P1 reached `main` through [PR #3](https://github.com/XIEXIANG924/XiangShiqiMahdi_gp/pull/3), after PR #2 merged into the P0 branch. Shiqi's P1 merged through PR #4. The real-data cleaning-to-baseline experiment merged through PR #5.
 
 | Member | Phase / feature | Branch | Progress | Evidence |

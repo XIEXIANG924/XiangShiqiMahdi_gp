@@ -8,6 +8,6 @@
 
 Xiang coordinates proposed contract changes. Shiqi and Mahdi can start with invented fixtures while upstream implementations are under review. Each contributor authors meaningful Python code, tests, documentation and their own commits. Each one reviews at least one teammate's PR and can explain the complete flow.
 
-Working names and proposed branch names are not GitHub account identifiers. The team will confirm identities and access independently.
+Repository contributions identify Xiang as `XIEXIANG924`, Shiqi as `Shiqi-H`, and Mahdi as `mmNajafi`. All three have substantive module and test commits in `main`.
 
 The independent implementation briefs in [agents](agents/) start after the Phase 0 review.
