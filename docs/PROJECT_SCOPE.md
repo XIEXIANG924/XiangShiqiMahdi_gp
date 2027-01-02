@@ -20,6 +20,6 @@ Exclude real-time processing, deep learning, city-scale experiment sweeps, exact
 
 The team brief calls for a small, explainable module, GitHub code and README, reproducible environment, an example or notebook, and meaningful tests and commits by all three members. Verify the official schedule and individual examination requirements with the course materials before submission.
 
-## Phase 0 boundary
+## Historical Phase 0 boundary
 
-This phase defines responsibilities, draft contracts, evidence and repository conventions. Processing algorithms, real-data runs, benchmark claims and notebook deliverables belong to later phases.
+Phase 0 established responsibilities, draft contracts, evidence and repository conventions. Processing algorithms, real-data runs and the notebook were subsequently integrated through PR #7. Current final-delivery checks are tracked in [submission readiness](SUBMISSION_READINESS.md).

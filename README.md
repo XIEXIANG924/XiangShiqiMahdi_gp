@@ -2,7 +2,7 @@
 
 GPSRefine is a coursework project for Politecnico di Milano's 061938 Geospatial Processing course. It cleans vehicle GPS observations, builds directed road candidates and compares a nearest-road baseline with a Hidden Markov Model (HMM). The [offline notebook](examples/quickstart.ipynb) shows why the closest road can produce a disconnected sequence.
 
-[Run both matchers](experiments/README.md) · [Results and limitations](handoffs/mahdi/2027-01-01_P3_evaluation.md) · [Contributing](docs/GIT_WORKFLOW.md)
+[Run both matchers](experiments/README.md) · [Results and limitations](handoffs/mahdi/2027-01-01_P3_evaluation.md) · [Submission readiness](docs/SUBMISSION_READINESS.md) · [Contributing](docs/GIT_WORKFLOW.md)
 
 ## Install and test
 
@@ -15,7 +15,7 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-The tests cover package installation, synthetic input, ingestion, cleaning, road candidates the nearest-road baseline, Viterbi decoding, continuity metrics and experiment sampling. They run offline.
+The tests cover package installation, synthetic input, ingestion, cleaning, road candidates, the nearest-road baseline, Viterbi decoding, continuity metrics and experiment sampling. They run offline.
 
 For local Rome Taxi experiments, set `GPSREFINE_DATA_DIR` to an external directory containing `taxi_february.txt`. Data setup, citation and usage terms are in [Data sources](docs/DATA_SOURCES.md). Run the [bounded local experiment](handoffs/xiang/2026-12-06_P1_gps-cleaning.md) for an aggregate-only example. The [offline integration fixture and sensitivity checks](handoffs/xiang/2026-12-12_P2_ingestion-integration-prep.md) document inputs for downstream modules.
 
@@ -52,7 +52,7 @@ Points without a road within 50 m are kept as `unmatched`, with a reason. Road d
 | Shiqi | Road network, candidates and nearest-road baseline | [Shiqi task](docs/agents/SHIQI_TASK.md) |
 | Mahdi | HMM, metrics and experiment notebook | [Mahdi task](docs/agents/MAHDI_TASK.md) |
 
-See the [scope](docs/PROJECT_SCOPE.md), [task division](docs/TASK_DIVISION.md), [proposed API](docs/API_CONTRACT.md) and [milestones](docs/MILESTONES.md).
+See the [scope](docs/PROJECT_SCOPE.md), [task division](docs/TASK_DIVISION.md), [implemented API](docs/API_CONTRACT.md) and [milestones](docs/MILESTONES.md).
 
 ## Handoffs
 
